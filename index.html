@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ses Stili Dönüşüm Uygulaması</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎤 Ses Stili Dönüşüm Uygulaması</h1>
+            <p>Sesinizi analiz edin ve farklı ses karakterlerine dönüştürün</p>
+        </header>
+
+        <main>
+            <!-- Kontrol Paneli -->
+            <section class="control-panel">
+                <div class="button-group">
+                    <button id="startBtn" class="btn btn-primary">🎙️ Kayıt Başlat</button>
+                    <button id="stopBtn" class="btn btn-danger" disabled>⏹️ Kayıt Durdur</button>
+                    <button id="playBtn" class="btn btn-success" disabled>▶️ Dinle</button>
+                    <button id="downloadBtn" class="btn btn-info" disabled>⬇️ İndir</button>
+                </div>
+            </section>
+
+            <!-- Visualizer -->
+            <section class="visualizer-section">
+                <h2>Ses Görselleştirme</h2>
+                <canvas id="waveformCanvas"></canvas>
+                <canvas id="spectrumCanvas"></canvas>
+            </section>
+
+            <!-- Ses Analizi -->
+            <section class="analysis-section">
+                <h2>Ses Analizi</h2>
+                <div class="analysis-grid">
+                    <div class="analysis-item">
+                        <label>Pitch (Hz)</label>
+                        <div id="pitchValue" class="value">--</div>
+                    </div>
+                    <div class="analysis-item">
+                        <label>Tempo (BPM)</label>
+                        <div id="tempoValue" class="value">--</div>
+                    </div>
+                    <div class="analysis-item">
+                        <label>Enerji (dB)</label>
+                        <div id="energyValue" class="value">--</div>
+                    </div>
+                    <div class="analysis-item">
+                        <label>Formant (Hz)</label>
+                        <div id="formantValue" class="value">--</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ses Stili Seçimi -->
+            <section class="styles-section">
+                <h2>Ses Stilini Seç</h2>
+                <div class="styles-grid">
+                    <div class="style-card" data-style="deep">
+                        <div class="style-icon">🔵</div>
+                        <h3>Derin Ses</h3>
+                        <p>Ağır ve kalın ses</p>
+                        <small>Pitch ↓ | Hız ↓ | Bass ↑</small>
+                    </div>
+
+                    <div class="style-card" data-style="high">
+                        <div class="style-icon">🟣</div>
+                        <h3>İnce Ses</h3>
+                        <p>Yüksek ve keskin ses</p>
+                        <small>Pitch ↑ | Hız ↑</small>
+                    </div>
+
+                    <div class="style-card" data-style="soft">
+                        <div class="style-icon">🟢</div>
+                        <h3>Yumuşak Ses</h3>
+                        <p>Dengeli ve yumuşak</p>
+                        <small>Hacim Dengeli | Gürültü Azaltma</small>
+                    </div>
+
+                    <div class="style-card" data-style="robotic">
+                        <div class="style-icon">🔴</div>
+                        <h3>Robotik Ses</h3>
+                        <p>Yapay ve mekanik</p>
+                        <small>Auto-tune + Distortion</small>
+                    </div>
+
+                    <div class="style-card" data-style="energetic">
+                        <div class="style-icon">🟡</div>
+                        <h3>Enerjik Ses</h3>
+                        <p>Hızlı ve enerji dolu</p>
+                        <small>Hız ↑↑ | Enerji ↑</small>
+                    </div>
+                </div>
+            </section>
+
+            <!-- İşlem Ayarları -->
+            <section class="settings-section">
+                <h2>İşlem Ayarları</h2>
+                <div class="settings-grid">
+                    <div class="setting-item">
+                        <label for="pitchShift">Pitch Kaydırma: <span id="pitchShiftValue">0</span> cent</label>
+                        <input type="range" id="pitchShift" min="-2400" max="2400" value="0" step="50">
+                    </div>
+                    <div class="setting-item">
+                        <label for="tempoMultiplier">Tempo: <span id="tempoMultiplierValue">1.0</span>x</label>
+                        <input type="range" id="tempoMultiplier" min="0.5" max="2" value="1" step="0.1">
+                    </div>
+                    <div class="setting-item">
+                        <label for="volumeControl">Hacim: <span id="volumeControlValue">100</span>%</label>
+                        <input type="range" id="volumeControl" min="0" max="200" value="100" step="1">
+                    </div>
+                    <div class="setting-item">
+                        <label for="noiseGate">Gürültü Kapısı: <span id="noiseGateValue">-40</span> dB</label>
+                        <input type="range" id="noiseGate" min="-80" max="0" value="-40" step="5">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Durum -->
+            <section class="status-section">
+                <p id="statusMessage" class="status-message">Hazır</p>
+            </section>
+        </main>
+    </div>
+
+    <!-- Script'ler -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.14.0"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <script type="module" src="js/stylePresets.js"></script>
+    <script type="module" src="js/audioProcessor.js"></script>
+    <script type="module" src="js/voiceAnalyzer.js"></script>
+    <script type="module" src="js/voiceTransformer.js"></script>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
